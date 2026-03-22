@@ -64,7 +64,7 @@ function loadProducts() {
     
     // Add event listeners to buttons
     document.querySelectorAll('.add-to-cart').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             const id = parseInt(btn.dataset.id);
             addToCart(id);
         });
@@ -146,7 +146,7 @@ function updateCartUI() {
     
     // Add event listeners for quantity and remove buttons
     document.querySelectorAll('.qty-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             const id = parseInt(btn.dataset.id);
             const change = parseInt(btn.dataset.change);
             const item = cart.find(i => i.id === id);
@@ -157,7 +157,7 @@ function updateCartUI() {
     });
     
     document.querySelectorAll('.remove-item').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             const id = parseInt(btn.dataset.id);
             removeFromCart(id);
         });
@@ -166,13 +166,17 @@ function updateCartUI() {
 
 // Cart sidebar functions
 function openCartSidebar() {
-    document.getElementById('cart-sidebar').classList.add('open');
-    document.getElementById('cart-overlay').classList.add('show');
+    const sidebar = document.getElementById('cart-sidebar');
+    const overlay = document.getElementById('cart-overlay');
+    if (sidebar) sidebar.classList.add('open');
+    if (overlay) overlay.classList.add('show');
 }
 
 function closeCartSidebar() {
-    document.getElementById('cart-sidebar').classList.remove('open');
-    document.getElementById('cart-overlay').classList.remove('show');
+    const sidebar = document.getElementById('cart-sidebar');
+    const overlay = document.getElementById('cart-overlay');
+    if (sidebar) sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('show');
 }
 
 // Checkout
@@ -210,24 +214,6 @@ if (contactForm) {
     });
 }
 
-// Event listeners for cart
-const cartIcon = document.querySelector('.cart-icon');
-if (cartIcon) {
-    cartIcon.addEventListener('click', openCartSidebar);
-}
-const closeCart = document.getElementById('close-cart');
-if (closeCart) {
-    closeCart.addEventListener('click', closeCartSidebar);
-}
-const cartOverlay = document.getElementById('cart-overlay');
-if (cartOverlay) {
-    cartOverlay.addEventListener('click', closeCartSidebar);
-}
-const checkoutBtn = document.getElementById('checkout-btn');
-if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', checkout);
-}
-
 // Add product structured data for SEO
 function addProductStructuredData() {
     const productSchema = {
@@ -247,7 +233,7 @@ function addProductStructuredData() {
                     "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock"
                 },
-                "image": `https://vertex-labs-music.netlify.app/${product.image}`
+                "image": `https://music-store-demo1.netlify.app/${product.image}`
             }
         }))
     };
@@ -258,5 +244,30 @@ function addProductStructuredData() {
     document.head.appendChild(script);
 }
 
-// Initialize
-loadProducts();
+// Initialize event listeners after DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    // Cart icon
+    const cartIcon = document.querySelector('.cart-icon');
+    if (cartIcon) {
+        cartIcon.addEventListener('click', openCartSidebar);
+    }
+    
+    // Close buttons
+    const closeCart = document.getElementById('close-cart');
+    if (closeCart) {
+        closeCart.addEventListener('click', closeCartSidebar);
+    }
+    
+    const cartOverlay = document.getElementById('cart-overlay');
+    if (cartOverlay) {
+        cartOverlay.addEventListener('click', closeCartSidebar);
+    }
+    
+    const checkoutBtn = document.getElementById('checkout-btn');
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', checkout);
+    }
+    
+    // Load products
+    loadProducts();
+});
